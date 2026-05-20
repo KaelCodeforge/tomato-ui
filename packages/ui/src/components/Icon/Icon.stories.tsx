@@ -54,10 +54,10 @@ export const AllSizes: Story = {
 export const Colored: Story = {
   render: args => (
     <div style={{ display: 'flex', gap: 12 }}>
-      <Icon {...args} component={StarIcon} color="var(--ep-brand-primary)" />
-      <Icon {...args} component={StarIcon} color="var(--ep-status-success)" />
-      <Icon {...args} component={StarIcon} color="var(--ep-status-warning)" />
-      <Icon {...args} component={StarIcon} color="var(--ep-status-error)" />
+      <Icon {...args} component={StarIcon} color="var(--to-brand-primary)" />
+      <Icon {...args} component={StarIcon} color="var(--to-status-success)" />
+      <Icon {...args} component={StarIcon} color="var(--to-status-warning)" />
+      <Icon {...args} component={StarIcon} color="var(--to-status-error)" />
     </div>
   ),
 };

@@ -1,80 +1,105 @@
-# Modal 弹窗
+# Modal 对话框
 
-需要用户确认或填写信息的对话框。
+在保留当前页面状态的情况下，告知用户并承载相关操作。
 
 ## 基础用法
 
-```tsx
-import { Modal } from '@english-platform/ui';
-import { useState } from 'react';
+<ClientOnly>
+  <ReactDemo name="ModalBasic">
 
-function Demo() {
+```tsx
+import { useState } from 'react';
+import { Modal, Button } from 'tomato-ui';
+
+export default function Demo() {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>打开弹窗</Button>
+      <Button onClick={() => setOpen(true)}>打开对话框</Button>
       <Modal
         open={open}
+        title="基础对话框"
         onClose={() => setOpen(false)}
-        title="确认删除"
-        showDefaultFooter
-        onOk={() => {
-          handleDelete();
-          setOpen(false);
-        }}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setOpen(false)}>
+              取消
+            </Button>
+            <Button onClick={() => setOpen(false)}>确认</Button>
+          </>
+        }
       >
-        确定要删除这个单词本吗？此操作不可撤销。
+        <p>这是对话框的内容区域，可以放置任意内容。</p>
       </Modal>
     </>
   );
 }
 ```
 
-## 自定义底部
+  </ReactDemo>
+</ClientOnly>
+
+## 表单对话框
+
+在 Modal 内嵌入表单，是最常见的使用场景之一。
+
+<ClientOnly>
+  <ReactDemo name="ModalForm">
 
 ```tsx
-<Modal
-  open={open}
-  onClose={() => setOpen(false)}
-  title="添加单词"
-  footer={
+import { useState } from 'react';
+import { Modal, Button, Input } from 'tomato-ui';
+
+export default function Demo() {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState('');
+
+  const handleSubmit = () => {
+    console.log('提交：', name);
+    setOpen(false);
+  };
+
+  return (
     <>
-      <Button variant="secondary" onClick={() => setOpen(false)}>
-        取消
-      </Button>
-      <Button variant="primary" loading={saving} onClick={handleSave}>
-        保存
-      </Button>
+      <Button onClick={() => setOpen(true)}>新建用户</Button>
+      <Modal
+        open={open}
+        title="新建用户"
+        onClose={() => setOpen(false)}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setOpen(false)}>
+              取消
+            </Button>
+            <Button onClick={handleSubmit}>创建</Button>
+          </>
+        }
+      >
+        <Input
+          label="用户名"
+          placeholder="请输入用户名"
+          value={name}
+          onChange={e => setName(e.target.value)}
+        />
+      </Modal>
     </>
-  }
->
-  <Input label="单词" placeholder="输入英文单词..." />
-</Modal>
+  );
+}
 ```
 
-## 无底部
-
-```tsx
-<Modal open={open} onClose={() => setOpen(false)} title="单词详情" footer={null}>
-  ...
-</Modal>
-```
+  </ReactDemo>
+</ClientOnly>
 
 ## API
 
-| 属性                | 类型                                     | 默认值   | 说明                      |
-| ------------------- | ---------------------------------------- | -------- | ------------------------- |
-| `open`              | `boolean`                                | —        | 是否显示（受控）          |
-| `onClose`           | `() => void`                             | —        | 关闭回调                  |
-| `title`             | `ReactNode`                              | —        | 标题                      |
-| `size`              | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'`   | 尺寸                      |
-| `closable`          | `boolean`                                | `true`   | 显示关闭按钮              |
-| `maskClosable`      | `boolean`                                | `true`   | 点击遮罩关闭              |
-| `escClosable`       | `boolean`                                | `true`   | Esc 键关闭                |
-| `footer`            | `ReactNode`                              | —        | 自定义底部（`null` 隐藏） |
-| `showDefaultFooter` | `boolean`                                | `false`  | 显示默认确认/取消按钮     |
-| `okText`            | `string`                                 | `'确认'` | 确认按钮文字              |
-| `cancelText`        | `string`                                 | `'取消'` | 取消按钮文字              |
-| `onOk`              | `() => void`                             | —        | 确认回调                  |
-| `confirmLoading`    | `boolean`                                | `false`  | 确认按钮 loading          |
+### Props
+
+| 属性           | 类型               | 默认值  | 说明             |
+| -------------- | ------------------ | ------- | ---------------- |
+| `open`         | `boolean`          | `false` | 是否显示         |
+| `title`        | `string`           | —       | 标题             |
+| `onClose`      | `() => void`       | —       | 关闭回调         |
+| `footer`       | `ReactNode`        | —       | 底部操作区       |
+| `width`        | `number \| string` | `520`   | 对话框宽度       |
+| `maskClosable` | `boolean`          | `true`  | 点击遮罩是否关闭 |

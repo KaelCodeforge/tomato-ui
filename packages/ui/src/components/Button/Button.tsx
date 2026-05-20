@@ -1,12 +1,14 @@
 import React, { forwardRef } from 'react';
 import clsx from 'clsx';
 import styles from './Button.module.scss';
+import { SpinnerIcon } from '../../icons/SpinnerIcon';
+import type { SizeFive } from '../../types/common';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link' | 'danger' | 'danger-ghost';
 
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type ButtonSize = SizeFive;
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.HTMLAttributes<HTMLElement> {
   /** 按钮样式变体 */
   variant?: ButtonVariant;
   /** 按钮尺寸 */
@@ -23,31 +25,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   iconOnly?: boolean;
   /** 渲染为其他元素（如 <a>） */
   as?: React.ElementType;
+  /** 原生 disabled（button 模式） */
+  disabled?: boolean;
+  /** 原生 type（button 模式） */
+  type?: React.ButtonHTMLAttributes<HTMLButtonElement>['type'];
+  /** 链接地址（as="a" 模式） */
+  href?: string;
+  /** 链接 target（as="a" 模式） */
+  target?: string;
+  /** 链接 rel（as="a" 模式） */
+  rel?: string;
 }
-
-const SpinnerIcon = () => (
-  <svg
-    className={styles.spinner}
-    width="1em"
-    height="1em"
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden="true"
-  >
-    <circle
-      cx="12"
-      cy="12"
-      r="10"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeDasharray="31.416"
-      strokeDashoffset="10"
-      opacity="0.3"
-    />
-    <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-  </svg>
-);
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
@@ -88,7 +76,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-busy={loading || undefined}
         {...rest}
       >
-        {loading ? <SpinnerIcon /> : leftIcon && <span aria-hidden="true">{leftIcon}</span>}
+        {loading ? (
+          <SpinnerIcon className={styles.spinner} width="1em" height="1em" />
+        ) : (
+          leftIcon && <span aria-hidden="true">{leftIcon}</span>
+        )}
 
         {!iconOnly && children && <span>{children}</span>}
 

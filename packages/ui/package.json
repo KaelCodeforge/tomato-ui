@@ -1,7 +1,7 @@
 {
-  "name": "@english-platform/ui",
+  "name": "tomato-ui",
   "version": "0.1.0",
-  "description": "English Platform UI Component Library",
+  "description": "Tomato UI — A tomato-red React component library",
   "type": "module",
   "main": "./dist/cjs/index.js",
   "module": "./dist/es/index.js",

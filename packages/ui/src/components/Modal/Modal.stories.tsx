@@ -36,21 +36,21 @@ export const WithContent: Story = {
     <ModalDemo title="单词详情" size="md" showDefaultFooter okText="加入生词本">
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div>
-          <div style={{ fontSize: 28, fontWeight: 700, color: 'var(--ep-text-primary)' }}>
+          <div style={{ fontSize: 28, fontWeight: 700, color: 'var(--to-text-primary)' }}>
             ephemeral
           </div>
-          <div style={{ color: 'var(--ep-text-secondary)', fontSize: 14 }}>
+          <div style={{ color: 'var(--to-text-secondary)', fontSize: 14 }}>
             /ɪˈfem.ər.əl/ · adj.
           </div>
         </div>
-        <div style={{ color: 'var(--ep-text-primary)' }}>短暂的；瞬息的</div>
+        <div style={{ color: 'var(--to-text-primary)' }}>短暂的；瞬息的</div>
         <div
           style={{
-            background: 'var(--ep-bg-hover)',
+            background: 'var(--to-bg-hover)',
             borderRadius: 8,
             padding: '12px 16px',
             fontSize: 14,
-            color: 'var(--ep-text-secondary)',
+            color: 'var(--to-text-secondary)',
           }}
         >
           "The ephemeral beauty of cherry blossoms makes them all the more precious."

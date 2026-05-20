@@ -1,8 +1,9 @@
 import React from 'react';
 import clsx from 'clsx';
 import styles from './Card.module.scss';
+import type { SurfaceVariant } from '../../types/common';
 
-export type CardVariant = 'outlined' | 'elevated' | 'filled';
+export type CardVariant = SurfaceVariant;
 export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
 
 export interface CardProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {

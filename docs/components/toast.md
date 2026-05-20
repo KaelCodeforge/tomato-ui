@@ -1,71 +1,78 @@
-# Toast 消息提示
+# Toast 轻提示
 
-轻量级的全局消息反馈，自动消失。
+轻量级的全局消息提示，不打断用户操作。
 
-## 配置 Provider
+## 基础用法
 
-在应用根组件包裹 `ToastProvider`：
+调用 `toast()` 函数即可弹出提示，支持 `success`、`error`、`warning`、`info` 四种类型。
+
+<ClientOnly>
+  <ReactDemo name="ToastBasic">
 
 ```tsx
-import { ToastProvider } from '@english-platform/ui';
+import { toast, Button } from 'tomato-ui';
 
-function App() {
+export default function Demo() {
   return (
-    <ToastProvider position="top-right">
-      <YourApp />
-    </ToastProvider>
+    <div style={{ display: 'flex', gap: 8 }}>
+      <Button onClick={() => toast.success('操作成功！')}>Success</Button>
+      <Button variant="danger" onClick={() => toast.error('操作失败！')}>
+        Error
+      </Button>
+      <Button variant="secondary" onClick={() => toast.warning('请注意！')}>
+        Warning
+      </Button>
+      <Button variant="ghost" onClick={() => toast.info('这是一条提示')}>
+        Info
+      </Button>
+    </div>
   );
 }
 ```
 
-## 使用 Hook
-
-```tsx
-import { useToast } from '@english-platform/ui';
-
-function MyComponent() {
-  const toast = useToast();
-
-  return <Button onClick={() => toast.success('单词已添加到生词本！')}>添加生词</Button>;
-}
-```
-
-## 消息类型
-
-```tsx
-toast.success('操作成功');
-toast.error('网络错误，请重试');
-toast.warning('今日学习时间不足');
-toast.info('新版本已发布');
-```
+  </ReactDemo>
+</ClientOnly>
 
 ## 带标题
 
+通过传入对象参数，可以同时设置 `title` 和 `description`，展示更丰富的信息。
+
+<ClientOnly>
+  <ReactDemo name="ToastTitle">
+
 ```tsx
-toast.show('课程进度已保存', {
-  type: 'success',
-  title: '保存成功',
-  duration: 6000,
-});
+<Button
+  onClick={() =>
+    toast.success({
+      title: '上传成功',
+      description: '文件已成功上传到服务器',
+    })
+  }
+>
+  带标题的提示
+</Button>
 ```
+
+  </ReactDemo>
+</ClientOnly>
 
 ## API
 
-### ToastProvider Props
+### 方法
 
-| 属性       | 类型            | 默认值        | 说明             |
-| ---------- | --------------- | ------------- | ---------------- |
-| `position` | `ToastPosition` | `'top-right'` | 显示位置         |
-| `maxCount` | `number`        | `5`           | 最多同时显示数量 |
+| 方法              | 说明     |
+| ----------------- | -------- |
+| `toast.success()` | 成功提示 |
+| `toast.error()`   | 错误提示 |
+| `toast.warning()` | 警告提示 |
+| `toast.info()`    | 信息提示 |
 
-### useToast 返回值
+### 参数
 
-| 方法                         | 说明           |
-| ---------------------------- | -------------- |
-| `show(message, options?)`    | 显示自定义消息 |
-| `success(message, options?)` | 成功消息       |
-| `error(message, options?)`   | 错误消息       |
-| `warning(message, options?)` | 警告消息       |
-| `info(message, options?)`    | 信息消息       |
-| `dismiss(id)`                | 关闭指定消息   |
-| `dismissAll()`               | 关闭所有消息   |
+每个方法接受 `string` 或以下对象：
+
+| 属性          | 类型     | 说明                      |
+| ------------- | -------- | ------------------------- |
+| `title`       | `string` | 标题                      |
+| `description` | `string` | 描述内容                  |
+| `duration`    | `number` | 显示时长（ms），默认 3000 |

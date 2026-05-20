@@ -1,12 +1,13 @@
 import React from 'react';
 import clsx from 'clsx';
 import styles from './Icon.module.scss';
+import type { SizeScale } from '../../types/common';
 
-export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+export type IconSize = SizeScale;
 
-export interface IconProps extends React.SVGAttributes<Element> {
+export interface IconProps extends React.SVGAttributes<SVGSVGElement> {
   /** 图标组件（来自 unplugin-icons 或自定义 SVG） */
-  component: React.ComponentType<React.SVGProps<Element>>;
+  component: React.ComponentType<React.SVGProps<SVGSVGElement>>;
   /** 尺寸 */
   size?: IconSize | number;
   /** 颜色（默认继承 currentColor） */

@@ -15,21 +15,21 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--ep-font-family-sans);
-  font-size: var(--ep-font-size-base);
-  line-height: var(--ep-line-height-normal);
-  color: var(--ep-text-primary);
-  background-color: var(--ep-bg-page);
+  font-family: var(--to-font-family-sans);
+  font-size: var(--to-font-size-base);
+  line-height: var(--to-line-height-normal);
+  color: var(--to-text-primary);
+  background-color: var(--to-bg-page);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 a {
-  color: var(--ep-text-link);
+  color: var(--to-text-link);
   text-decoration: none;
 
   &:hover {
-    color: var(--ep-text-link-hover);
+    color: var(--to-text-link-hover);
     text-decoration: underline;
   }
 }
@@ -54,5 +54,5 @@ select {
 
 code,
 pre {
-  font-family: var(--ep-font-family-mono);
+  font-family: var(--to-font-family-mono);
 }

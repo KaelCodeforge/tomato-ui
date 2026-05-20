@@ -73,12 +73,12 @@ $breakpoints: (
 }
 
 // ── Focus Ring ───────────────────────────────────────────────
-@mixin focus-ring($color: var(--ep-border-focus), $offset: 2px) {
+@mixin focus-ring($color: var(--to-border-focus), $offset: 2px) {
   outline: 2px solid $color;
   outline-offset: $offset;
 }
 
-@mixin focus-visible-ring($color: var(--ep-border-focus), $offset: 2px) {
+@mixin focus-visible-ring($color: var(--to-border-focus), $offset: 2px) {
   &:focus-visible {
     @include focus-ring($color, $offset);
   }
@@ -88,7 +88,7 @@ $breakpoints: (
 }
 
 // ── Scrollbar ────────────────────────────────────────────────
-@mixin scrollbar-thin($thumb: var(--ep-border-strong), $track: transparent) {
+@mixin scrollbar-thin($thumb: var(--to-border-strong), $track: transparent) {
   scrollbar-width: thin;
   scrollbar-color: $thumb $track;
 
@@ -121,23 +121,23 @@ $breakpoints: (
 // ── Elevation / Shadow ───────────────────────────────────────
 @mixin elevation($level: 'md') {
   @if $level == 'sm' {
-    box-shadow: var(--ep-shadow-sm);
+    box-shadow: var(--to-shadow-sm);
   } @else if $level == 'md' {
-    box-shadow: var(--ep-shadow-md);
+    box-shadow: var(--to-shadow-md);
   } @else if $level == 'lg' {
-    box-shadow: var(--ep-shadow-lg);
+    box-shadow: var(--to-shadow-lg);
   } @else if $level == 'xl' {
-    box-shadow: var(--ep-shadow-xl);
+    box-shadow: var(--to-shadow-xl);
   }
 }
 
 // ── Transition ───────────────────────────────────────────────
 @mixin transition($props: all, $speed: 'normal') {
-  $duration: var(--ep-transition-normal);
+  $duration: var(--to-transition-normal);
   @if $speed == 'fast' {
-    $duration: var(--ep-transition-fast);
+    $duration: var(--to-transition-fast);
   } @else if $speed == 'slow' {
-    $duration: var(--ep-transition-slow);
+    $duration: var(--to-transition-slow);
   }
   transition: $props $duration;
 }
@@ -154,27 +154,27 @@ $component-sizes: (
   'xs': (
     height: 1.5rem,
     padding: 0 0.5rem,
-    font-size: var(--ep-font-size-xs),
+    font-size: var(--to-font-size-xs),
   ),
   'sm': (
     height: 2rem,
     padding: 0 0.75rem,
-    font-size: var(--ep-font-size-sm),
+    font-size: var(--to-font-size-sm),
   ),
   'md': (
     height: 2.5rem,
     padding: 0 1rem,
-    font-size: var(--ep-font-size-sm),
+    font-size: var(--to-font-size-sm),
   ),
   'lg': (
     height: 3rem,
     padding: 0 1.25rem,
-    font-size: var(--ep-font-size-base),
+    font-size: var(--to-font-size-base),
   ),
   'xl': (
     height: 3.5rem,
     padding: 0 1.5rem,
-    font-size: var(--ep-font-size-lg),
+    font-size: var(--to-font-size-lg),
   ),
 );
 

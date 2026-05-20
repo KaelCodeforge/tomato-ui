@@ -1,9 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 import styles from './Modal.module.scss';
+import { useFocusTrap } from './hooks/useFocusTrap';
+import { useBodyScrollLock } from './hooks/useBodyScrollLock';
+import { usePrevFocus } from './hooks/usePrevFocus';
+import { CloseIcon } from '../../icons/CloseIcon';
+import type { SizeFour } from '../../types/common';
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+export type ModalSize = SizeFour | 'full';
 
 export interface ModalProps {
   /** 是否显示 */
@@ -36,19 +41,6 @@ export interface ModalProps {
   className?: string;
 }
 
-const CloseIcon = () => (
-  <svg
-    width="18"
-    height="18"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2.5}
-  >
-    <path d="M18 6 6 18M6 6l12 12" />
-  </svg>
-);
-
 export const Modal: React.FC<ModalProps> = ({
   open,
   onClose,
@@ -68,13 +60,10 @@ export const Modal: React.FC<ModalProps> = ({
 }) => {
   const [visible, setVisible] = useState(open);
   const [exiting, setExiting] = useState(false);
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const prevFocusRef = useRef<HTMLElement | null>(null);
 
-  // 打开时记录焦点，关闭时还原
+  // 打开/关闭动画状态管理
   useEffect(() => {
     if (open) {
-      prevFocusRef.current = document.activeElement as HTMLElement;
       setVisible(true);
       setExiting(false);
     } else if (visible) {
@@ -82,61 +71,15 @@ export const Modal: React.FC<ModalProps> = ({
       const t = setTimeout(() => {
         setVisible(false);
         setExiting(false);
-        prevFocusRef.current?.focus();
       }, 200);
       return () => clearTimeout(t);
     }
   }, [open, visible]);
 
-  // 焦点陷阱
-  useEffect(() => {
-    if (!visible) return;
-    const el = dialogRef.current;
-    if (!el) return;
-    const focusable = el.querySelectorAll<HTMLElement>(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-    );
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    first?.focus();
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && escClosable) {
-        onClose();
-        return;
-      }
-      if (e.key !== 'Tab') return;
-      if (focusable.length === 0) {
-        e.preventDefault();
-        return;
-      }
-      if (e.shiftKey) {
-        if (document.activeElement === first) {
-          e.preventDefault();
-          last?.focus();
-        }
-      } else {
-        if (document.activeElement === last) {
-          e.preventDefault();
-          first?.focus();
-        }
-      }
-    };
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [visible, escClosable, onClose]);
-
-  // 锁定 body 滚动
-  useEffect(() => {
-    if (visible) {
-      const prev = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      return () => {
-        document.body.style.overflow = prev;
-      };
-    }
-  }, [visible]);
+  // 组件私有 hooks
+  const dialogRef = useFocusTrap<HTMLDivElement>(visible, escClosable ? onClose : undefined);
+  useBodyScrollLock(visible);
+  usePrevFocus(open);
 
   if (!visible) return null;
 
@@ -144,22 +87,20 @@ export const Modal: React.FC<ModalProps> = ({
     if (maskClosable && e.target === e.currentTarget) onClose();
   };
 
-  // 动态 import Button 避免循环依赖（直接内联简单按钮）
   const renderFooter = () => {
     if (footer !== undefined) return footer;
     if (!showDefaultFooter) return null;
     return (
       <>
         <button
-          className={clsx('ep-btn ep-btn-secondary')}
           style={{
             height: '2.5rem',
             padding: '0 1rem',
             fontSize: '0.875rem',
-            border: '1px solid var(--ep-border-default)',
-            borderRadius: 'var(--ep-radius-md)',
-            background: 'var(--ep-bg-surface)',
-            color: 'var(--ep-text-primary)',
+            border: '1px solid var(--to-border-default)',
+            borderRadius: 'var(--to-radius-md)',
+            background: 'var(--to-bg-surface)',
+            color: 'var(--to-text-primary)',
             cursor: 'pointer',
             fontFamily: 'inherit',
           }}
@@ -172,9 +113,9 @@ export const Modal: React.FC<ModalProps> = ({
             height: '2.5rem',
             padding: '0 1rem',
             fontSize: '0.875rem',
-            border: '1px solid var(--ep-brand-primary)',
-            borderRadius: 'var(--ep-radius-md)',
-            background: 'var(--ep-brand-primary)',
+            border: '1px solid var(--to-brand-primary)',
+            borderRadius: 'var(--to-radius-md)',
+            background: 'var(--to-brand-primary)',
             color: '#fff',
             cursor: confirmLoading ? 'wait' : 'pointer',
             opacity: confirmLoading ? 0.8 : 1,
@@ -219,7 +160,7 @@ export const Modal: React.FC<ModalProps> = ({
             )}
             {closable && (
               <button className={styles['close-btn']} onClick={onClose} aria-label="关闭">
-                <CloseIcon />
+                <CloseIcon width={18} height={18} />
               </button>
             )}
           </div>

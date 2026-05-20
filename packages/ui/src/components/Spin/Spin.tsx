@@ -1,8 +1,10 @@
 import React from 'react';
 import clsx from 'clsx';
 import styles from './Spin.module.scss';
+import { SpinnerIcon } from '../../icons/SpinnerIcon';
+import type { SizeFour } from '../../types/common';
 
-export type SpinSize = 'sm' | 'md' | 'lg' | 'xl';
+export type SpinSize = SizeFour;
 
 export interface SpinProps {
   /** 是否显示加载状态 */
@@ -18,28 +20,6 @@ export interface SpinProps {
   className?: string;
 }
 
-const SpinnerSVG: React.FC<{ color?: string }> = ({ color }) => (
-  <svg className={styles.spinner} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle
-      cx="12"
-      cy="12"
-      r="10"
-      stroke={color ?? 'var(--ep-brand-primary)'}
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeDasharray="47"
-      strokeDashoffset="12"
-      opacity="0.25"
-    />
-    <path
-      d="M12 2a10 10 0 0 1 10 10"
-      stroke={color ?? 'var(--ep-brand-primary)'}
-      strokeWidth="3"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
 export const Spin: React.FC<SpinProps> = ({
   spinning = true,
   size = 'md',
@@ -48,6 +28,8 @@ export const Spin: React.FC<SpinProps> = ({
   children,
   className,
 }) => {
+  const spinnerStyle = color ? { stroke: color } : undefined;
+
   // 无子元素：直接渲染 spinner
   if (!children) {
     if (!spinning) return null;
@@ -57,7 +39,11 @@ export const Spin: React.FC<SpinProps> = ({
         role="status"
         aria-label={typeof tip === 'string' ? tip : '加载中'}
       >
-        <SpinnerSVG color={color} />
+        <SpinnerIcon
+          className={styles.spinner}
+          style={spinnerStyle}
+          stroke={color ?? 'var(--to-brand-primary)'}
+        />
         {tip && <span className={styles.tip}>{tip}</span>}
       </div>
     );
@@ -73,7 +59,11 @@ export const Spin: React.FC<SpinProps> = ({
           role="status"
           aria-label={typeof tip === 'string' ? tip : '加载中'}
         >
-          <SpinnerSVG color={color} />
+          <SpinnerIcon
+            className={styles.spinner}
+            style={spinnerStyle}
+            stroke={color ?? 'var(--to-brand-primary)'}
+          />
           {tip && <span className={styles.tip}>{tip}</span>}
         </div>
       )}

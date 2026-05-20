@@ -4,10 +4,10 @@
 
 ```bash
 # 本地 workspace 引用（推荐）
-pnpm add @english-platform/ui
+pnpm add tomato-ui
 
 # 或通过 yalc 本地联调
-yalc add @english-platform/ui
+yalc add tomato-ui
 ```
 
 ## 引入样式
@@ -16,13 +16,13 @@ yalc add @english-platform/ui
 
 ```ts
 // main.ts / App.tsx
-import '@english-platform/ui/dist/assets/tokens.css';
+import 'tomato-ui/dist/assets/tokens.css';
 ```
 
 ## 基础用法
 
 ```tsx
-import { Button, Input, Card } from '@english-platform/ui';
+import { Button, Input, Card } from 'tomato-ui';
 
 export default function App() {
   return (
@@ -41,9 +41,9 @@ export default function App() {
 支持单组件路径导入，减少打包体积：
 
 ```ts
-import { Button } from '@english-platform/ui/button';
-import { Input } from '@english-platform/ui/input';
-import { Card } from '@english-platform/ui/card';
+import { Button } from 'tomato-ui/button';
+import { Input } from 'tomato-ui/input';
+import { Card } from 'tomato-ui/card';
 ```
 
 ## 暗色主题
@@ -59,5 +59,5 @@ document.documentElement.setAttribute('data-theme', 'dark');
 组件库内置完整类型声明，无需额外安装 `@types` 包：
 
 ```ts
-import type { ButtonProps, ButtonVariant } from '@english-platform/ui';
+import type { ButtonProps, ButtonVariant } from 'tomato-ui';
 ```

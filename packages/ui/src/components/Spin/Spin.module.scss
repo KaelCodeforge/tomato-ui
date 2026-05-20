@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: var(--ep-space-2);
+  gap: var(--to-space-2);
 }
 
 // ── Spinner SVG ──────────────────────────────────────────────
@@ -41,9 +41,9 @@
 
 // ── Tip ─────────────────────────────────────────────────────
 .tip {
-  font-size: var(--ep-font-size-sm);
-  color: var(--ep-text-secondary);
-  line-height: var(--ep-line-height-normal);
+  font-size: var(--to-font-size-sm);
+  color: var(--to-text-secondary);
+  line-height: var(--to-line-height-normal);
 }
 
 // ── Container (wrap children) ────────────────────────────────
@@ -58,7 +58,7 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: var(--ep-space-2);
+  gap: var(--to-space-2);
   background-color: rgba(255, 255, 255, 0.75);
   border-radius: inherit;
   z-index: 10;

@@ -1,30 +1,67 @@
-# Spin 加载
+# Spin 加载中
 
-用于表示内容正在加载中的状态指示器。
+用于页面和区块的加载中状态。
 
 ## 基础用法
 
-```tsx
-import { Spin } from '@english-platform/ui';
-
-<Spin />
-<Spin size="lg" tip="加载中，请稍候..." />
-```
-
-## 包裹内容
+<ClientOnly>
+  <ReactDemo name="SpinBasic">
 
 ```tsx
-<Spin spinning={isLoading} tip="加载中...">
-  <div>被遮罩的内容区域</div>
-</Spin>
+import { Spin } from 'tomato-ui';
+
+export default function Demo() {
+  return <Spin />;
+}
 ```
+
+  </ReactDemo>
+</ClientOnly>
+
+## 遮罩层
+
+将 `Spin` 包裹在内容外层，并设置 `overlay` 属性，可在内容上方显示加载遮罩。
+
+<ClientOnly>
+  <ReactDemo name="SpinOverlay">
+
+```tsx
+import { useState } from 'react';
+import { Spin, Button } from 'tomato-ui';
+
+export default function Demo() {
+  const [loading, setLoading] = useState(false);
+
+  const handleLoad = () => {
+    setLoading(true);
+    setTimeout(() => setLoading(false), 2000);
+  };
+
+  return (
+    <div>
+      <Button onClick={handleLoad} style={{ marginBottom: 12 }}>
+        模拟加载
+      </Button>
+      <Spin overlay spinning={loading}>
+        <div style={{ padding: 24, border: '1px solid #eee', borderRadius: 8 }}>
+          <p>这里是被遮罩的内容区域</p>
+          <p>加载完成后遮罩消失</p>
+        </div>
+      </Spin>
+    </div>
+  );
+}
+```
+
+  </ReactDemo>
+</ClientOnly>
 
 ## API
 
-| 属性       | 类型                           | 默认值 | 说明                         |
-| ---------- | ------------------------------ | ------ | ---------------------------- |
-| `spinning` | `boolean`                      | `true` | 是否显示加载状态             |
-| `size`     | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 尺寸                         |
-| `tip`      | `ReactNode`                    | —      | 提示文字                     |
-| `color`    | `string`                       | 品牌色 | 自定义颜色                   |
-| `children` | `ReactNode`                    | —      | 被包裹的内容（overlay 模式） |
+### Props
+
+| 属性       | 类型                   | 默认值  | 说明                   |
+| ---------- | ---------------------- | ------- | ---------------------- |
+| `spinning` | `boolean`              | `true`  | 是否显示加载状态       |
+| `overlay`  | `boolean`              | `false` | 是否以遮罩层覆盖子内容 |
+| `size`     | `'sm' \| 'md' \| 'lg'` | `'md'`  | 尺寸                   |

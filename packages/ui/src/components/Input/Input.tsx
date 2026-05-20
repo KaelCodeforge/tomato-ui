@@ -1,8 +1,9 @@
 import React, { forwardRef, useId } from 'react';
 import clsx from 'clsx';
 import styles from './Input.module.scss';
+import type { SizeBase } from '../../types/common';
 
-export type InputSize = 'sm' | 'md' | 'lg';
+export type InputSize = SizeBase;
 
 export interface InputProps extends Omit<
   React.InputHTMLAttributes<HTMLInputElement>,

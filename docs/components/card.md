@@ -1,58 +1,67 @@
 # Card 卡片
 
-通用容器，用于展示一组相关信息。
+将信息聚合在卡片容器中展示。
 
 ## 基础用法
 
-```tsx
-import { Card } from '@english-platform/ui';
+<ClientOnly>
+  <ReactDemo name="CardBasic">
 
-<Card title="今日单词" subtitle="已学 15 / 30 个">
-  继续加油，完成今日目标！
-</Card>;
+```tsx
+import { Card } from 'tomato-ui';
+
+export default function Demo() {
+  return (
+    <Card>
+      <p>这是一张基础卡片，可以放置任意内容。</p>
+    </Card>
+  );
+}
 ```
 
-## 变体
+  </ReactDemo>
+</ClientOnly>
+
+## 样式变体
+
+通过 `variant` 属性切换卡片风格：`default`（默认白底）、`outlined`（描边）、`filled`（填充背景）。
+
+<ClientOnly>
+  <ReactDemo name="CardVariant">
 
 ```tsx
-<Card variant="outlined">边框卡片（默认）</Card>
-<Card variant="elevated">阴影卡片</Card>
-<Card variant="filled">填充卡片</Card>
+<Card variant="default">Default</Card>
+<Card variant="outlined">Outlined</Card>
+<Card variant="filled">Filled</Card>
 ```
 
-## 带封面
+  </ReactDemo>
+</ClientOnly>
+
+## 悬停效果
+
+设置 `hoverable` 属性后，鼠标悬停时卡片会上浮并加深阴影，适合可点击的卡片场景。
+
+<ClientOnly>
+  <ReactDemo name="CardHoverable">
 
 ```tsx
-<Card
-  variant="elevated"
-  cover="https://example.com/course.jpg"
-  coverHeight={180}
-  title="雅思备考课程"
-  subtitle="共 48 课时"
-  footer={<Button size="sm">继续学习</Button>}
->
-  系统化的雅思备考方案。
+<Card hoverable onClick={() => alert('clicked!')}>
+  <p>悬停我试试</p>
 </Card>
 ```
 
-## 可悬停
-
-```tsx
-<Card hoverable title="点击查看详情">
-  鼠标悬停时有上浮动画。
-</Card>
-```
+  </ReactDemo>
+</ClientOnly>
 
 ## API
 
-| 属性          | 类型                                   | 默认值       | 说明           |
-| ------------- | -------------------------------------- | ------------ | -------------- |
-| `variant`     | `'outlined' \| 'elevated' \| 'filled'` | `'outlined'` | 样式变体       |
-| `padding`     | `'none' \| 'sm' \| 'md' \| 'lg'`       | `'md'`       | 内边距         |
-| `hoverable`   | `boolean`                              | `false`      | 悬停效果       |
-| `cover`       | `string \| ReactNode`                  | —            | 封面图片或节点 |
-| `coverHeight` | `number \| string`                     | —            | 封面高度       |
-| `title`       | `ReactNode`                            | —            | 标题           |
-| `subtitle`    | `ReactNode`                            | —            | 副标题         |
-| `extra`       | `ReactNode`                            | —            | 标题区右侧内容 |
-| `footer`      | `ReactNode`                            | —            | 底部内容       |
+### Props
+
+| 属性        | 类型                                  | 默认值      | 说明         |
+| ----------- | ------------------------------------- | ----------- | ------------ |
+| `variant`   | `'default' \| 'outlined' \| 'filled'` | `'default'` | 样式变体     |
+| `hoverable` | `boolean`                             | `false`     | 悬停上浮效果 |
+| `padding`   | `'none' \| 'sm' \| 'md' \| 'lg'`      | `'md'`      | 内边距大小   |
+
+> 其余属性继承自原生 `<div>` 元素。

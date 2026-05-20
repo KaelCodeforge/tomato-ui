@@ -1,10 +1,8 @@
 import type { StorybookConfig } from '@storybook/react-vite';
-import Icons from 'unplugin-icons/vite';
-import { FileSystemIconLoader } from 'unplugin-icons/loaders';
 import path from 'path';
-import { fileURLToPath } from 'url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+// Storybook 8 用 CJS 加载 main.ts，__dirname 可直接使用
+const ROOT = path.resolve(__dirname, '..');
 
 const config: StorybookConfig = {
   stories: ['../packages/ui/src/**/*.stories.@(ts|tsx|mdx)'],
@@ -21,7 +19,13 @@ const config: StorybookConfig = {
   docs: {
     autodocs: 'tag',
   },
-  viteFinal(config) {
+  async viteFinal(config) {
+    // unplugin-icons/vite 和 unplugin-icons/loaders 都是 ESM-only，必须动态 import
+    const [{ default: Icons }, { FileSystemIconLoader }] = await Promise.all([
+      import('unplugin-icons/vite'),
+      import('unplugin-icons/loaders'),
+    ]);
+
     config.plugins ??= [];
     config.plugins.push(
       Icons({
@@ -29,7 +33,7 @@ const config: StorybookConfig = {
         jsx: 'react',
         autoInstall: true,
         customCollections: {
-          ep: FileSystemIconLoader(path.resolve(__dirname, '../packages/ui/src/icons'), svg =>
+          ep: FileSystemIconLoader(path.resolve(ROOT, 'packages/ui/src/icons'), svg =>
             svg.replace(/^<svg /, '<svg fill="currentColor" '),
           ),
         },
@@ -39,13 +43,13 @@ const config: StorybookConfig = {
     config.resolve ??= {};
     config.resolve.alias = {
       ...(config.resolve.alias as Record<string, string>),
-      '@': path.resolve(__dirname, '../packages/ui/src'),
+      '@': path.resolve(ROOT, 'packages/ui/src'),
     };
 
     config.css ??= {};
     config.css.preprocessorOptions = {
       scss: {
-        additionalData: `@use "${path.resolve(__dirname, '../packages/ui/src/styles/mixins')}" as *;`,
+        additionalData: `@use "${path.resolve(ROOT, 'packages/ui/src/styles/mixins')}" as *;`,
       },
     };
 

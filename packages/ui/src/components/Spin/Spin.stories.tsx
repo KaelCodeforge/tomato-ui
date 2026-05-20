@@ -40,14 +40,14 @@ export const OverlayMode: Story = {
       <div
         style={{
           padding: 24,
-          background: 'var(--ep-bg-surface)',
-          border: '1px solid var(--ep-border-default)',
+          background: 'var(--to-bg-surface)',
+          border: '1px solid var(--to-border-default)',
           borderRadius: 8,
           minHeight: 120,
         }}
       >
-        <p style={{ margin: 0, color: 'var(--ep-text-primary)' }}>这是被遮罩的内容区域</p>
-        <p style={{ margin: '8px 0 0', color: 'var(--ep-text-secondary)', fontSize: 14 }}>
+        <p style={{ margin: 0, color: 'var(--to-text-primary)' }}>这是被遮罩的内容区域</p>
+        <p style={{ margin: '8px 0 0', color: 'var(--to-text-secondary)', fontSize: 14 }}>
           当 spinning=true 时，内容会被模糊并显示加载遮罩。
         </p>
       </div>
@@ -62,8 +62,8 @@ export const NotSpinning: Story = {
       <div
         style={{
           padding: 24,
-          background: 'var(--ep-bg-surface)',
-          border: '1px solid var(--ep-border-default)',
+          background: 'var(--to-bg-surface)',
+          border: '1px solid var(--to-border-default)',
           borderRadius: 8,
         }}
       >

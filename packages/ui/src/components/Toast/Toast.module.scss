@@ -1,45 +1,45 @@
 .provider {
   position: fixed;
-  z-index: var(--ep-z-toast);
+  z-index: var(--to-z-toast);
   pointer-events: none;
   display: flex;
   flex-direction: column;
-  gap: var(--ep-space-2);
+  gap: var(--to-space-2);
   max-width: 420px;
   width: calc(100vw - 2rem);
 }
 
 // ── Positions ────────────────────────────────────────────────
 .pos-top-right {
-  top: var(--ep-space-4);
-  right: var(--ep-space-4);
+  top: var(--to-space-4);
+  right: var(--to-space-4);
   align-items: flex-end;
 }
 .pos-top-left {
-  top: var(--ep-space-4);
-  left: var(--ep-space-4);
+  top: var(--to-space-4);
+  left: var(--to-space-4);
   align-items: flex-start;
 }
 .pos-top-center {
-  top: var(--ep-space-4);
+  top: var(--to-space-4);
   left: 50%;
   transform: translateX(-50%);
   align-items: center;
 }
 .pos-bottom-right {
-  bottom: var(--ep-space-4);
-  right: var(--ep-space-4);
+  bottom: var(--to-space-4);
+  right: var(--to-space-4);
   align-items: flex-end;
   flex-direction: column-reverse;
 }
 .pos-bottom-left {
-  bottom: var(--ep-space-4);
-  left: var(--ep-space-4);
+  bottom: var(--to-space-4);
+  left: var(--to-space-4);
   align-items: flex-start;
   flex-direction: column-reverse;
 }
 .pos-bottom-center {
-  bottom: var(--ep-space-4);
+  bottom: var(--to-space-4);
   left: 50%;
   transform: translateX(-50%);
   align-items: center;
@@ -51,12 +51,12 @@
   pointer-events: auto;
   display: flex;
   align-items: flex-start;
-  gap: var(--ep-space-3);
-  padding: var(--ep-space-3) var(--ep-space-4);
-  border-radius: var(--ep-radius-lg);
-  background-color: var(--ep-bg-elevated);
-  box-shadow: var(--ep-shadow-lg);
-  border: 1px solid var(--ep-border-default);
+  gap: var(--to-space-3);
+  padding: var(--to-space-3) var(--to-space-4);
+  border-radius: var(--to-radius-lg);
+  background-color: var(--to-bg-elevated);
+  box-shadow: var(--to-shadow-lg);
+  border: 1px solid var(--to-border-default);
   min-width: 280px;
   max-width: 420px;
   animation: ep-toast-in 0.25s ease forwards;
@@ -90,16 +90,16 @@
 
 // ── Type Variants ────────────────────────────────────────────
 .type-success {
-  border-left: 3px solid var(--ep-status-success);
+  border-left: 3px solid var(--to-status-success);
 }
 .type-error {
-  border-left: 3px solid var(--ep-status-error);
+  border-left: 3px solid var(--to-status-error);
 }
 .type-warning {
-  border-left: 3px solid var(--ep-status-warning);
+  border-left: 3px solid var(--to-status-warning);
 }
 .type-info {
-  border-left: 3px solid var(--ep-status-info);
+  border-left: 3px solid var(--to-status-info);
 }
 
 // ── Icon ─────────────────────────────────────────────────────
@@ -110,16 +110,16 @@
 }
 
 .icon-success {
-  color: var(--ep-status-success);
+  color: var(--to-status-success);
 }
 .icon-error {
-  color: var(--ep-status-error);
+  color: var(--to-status-error);
 }
 .icon-warning {
-  color: var(--ep-status-warning);
+  color: var(--to-status-warning);
 }
 .icon-info {
-  color: var(--ep-status-info);
+  color: var(--to-status-info);
 }
 
 // ── Content ──────────────────────────────────────────────────
@@ -129,17 +129,17 @@
 }
 
 .title {
-  font-size: var(--ep-font-size-sm);
-  font-weight: var(--ep-font-weight-semibold);
-  color: var(--ep-text-primary);
-  line-height: var(--ep-line-height-tight);
+  font-size: var(--to-font-size-sm);
+  font-weight: var(--to-font-weight-semibold);
+  color: var(--to-text-primary);
+  line-height: var(--to-line-height-tight);
 }
 
 .message {
-  font-size: var(--ep-font-size-sm);
-  color: var(--ep-text-secondary);
-  margin-top: var(--ep-space-1);
-  line-height: var(--ep-line-height-normal);
+  font-size: var(--to-font-size-sm);
+  color: var(--to-text-secondary);
+  margin-top: var(--to-space-1);
+  line-height: var(--to-line-height-normal);
 }
 
 // ── Close Button ─────────────────────────────────────────────
@@ -153,16 +153,16 @@
   border: none;
   background: none;
   cursor: pointer;
-  color: var(--ep-text-tertiary);
-  border-radius: var(--ep-radius-sm);
+  color: var(--to-text-tertiary);
+  border-radius: var(--to-radius-sm);
   padding: 0;
   margin-top: 1px;
   transition:
-    color var(--ep-transition-fast),
-    background-color var(--ep-transition-fast);
+    color var(--to-transition-fast),
+    background-color var(--to-transition-fast);
 
   &:hover {
-    color: var(--ep-text-primary);
-    background-color: var(--ep-bg-hover);
+    color: var(--to-text-primary);
+    background-color: var(--to-bg-hover);
   }
 }

@@ -117,9 +117,20 @@ export default [
       'no-console': 'off',
     },
   },
-  // 忽略构建产物
+  // 忽略构建产物与自动生成文件
   {
-    ignores: ['**/dist/**', '**/node_modules/**', 'docs/.vitepress/dist/**', 'storybook-static/**'],
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      // VitePress 构建缓存（Vite 自动生成的 JS，不应被 lint）
+      'docs/.vitepress/cache/**',
+      'docs/.vitepress/dist/**',
+      // Storybook 产物
+      'storybook-static/**',
+      // Playwright e2e 产物
+      'playwright-report/**',
+      'test-results/**',
+    ],
   },
   prettierConfig,
 ];

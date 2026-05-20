@@ -3,24 +3,24 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--ep-space-2);
+  gap: var(--to-space-2);
   border: 1px solid transparent;
-  border-radius: var(--ep-radius-md);
-  font-weight: var(--ep-font-weight-medium);
+  border-radius: var(--to-radius-md);
+  font-weight: var(--to-font-weight-medium);
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
   text-decoration: none;
   transition:
-    background-color var(--ep-transition-fast),
-    border-color var(--ep-transition-fast),
-    color var(--ep-transition-fast),
-    box-shadow var(--ep-transition-fast),
-    opacity var(--ep-transition-fast);
+    background-color var(--to-transition-fast),
+    border-color var(--to-transition-fast),
+    color var(--to-transition-fast),
+    box-shadow var(--to-transition-fast),
+    opacity var(--to-transition-fast);
 
   &:focus-visible {
-    outline: 2px solid var(--ep-border-focus);
+    outline: 2px solid var(--to-border-focus);
     outline-offset: 2px;
   }
 
@@ -32,65 +32,65 @@
 // ── Size Variants ────────────────────────────────────────────
 .size-xs {
   height: 1.5rem;
-  padding: 0 var(--ep-space-2);
-  font-size: var(--ep-font-size-xs);
-  border-radius: var(--ep-radius-sm);
+  padding: 0 var(--to-space-2);
+  font-size: var(--to-font-size-xs);
+  border-radius: var(--to-radius-sm);
 }
 
 .size-sm {
   height: 2rem;
-  padding: 0 var(--ep-space-3);
-  font-size: var(--ep-font-size-sm);
+  padding: 0 var(--to-space-3);
+  font-size: var(--to-font-size-sm);
 }
 
 .size-md {
   height: 2.5rem;
-  padding: 0 var(--ep-space-4);
-  font-size: var(--ep-font-size-sm);
+  padding: 0 var(--to-space-4);
+  font-size: var(--to-font-size-sm);
 }
 
 .size-lg {
   height: 3rem;
-  padding: 0 var(--ep-space-5);
-  font-size: var(--ep-font-size-base);
+  padding: 0 var(--to-space-5);
+  font-size: var(--to-font-size-base);
 }
 
 .size-xl {
   height: 3.5rem;
-  padding: 0 var(--ep-space-6);
-  font-size: var(--ep-font-size-lg);
+  padding: 0 var(--to-space-6);
+  font-size: var(--to-font-size-lg);
 }
 
 // ── Variant: primary ─────────────────────────────────────────
 .variant-primary {
-  background-color: var(--ep-brand-primary);
-  border-color: var(--ep-brand-primary);
-  color: var(--ep-text-inverse);
+  background-color: var(--to-brand-primary);
+  border-color: var(--to-brand-primary);
+  color: var(--to-text-inverse);
 
   &:hover:not(:disabled) {
-    background-color: var(--ep-brand-primary-hover);
-    border-color: var(--ep-brand-primary-hover);
+    background-color: var(--to-brand-primary-hover);
+    border-color: var(--to-brand-primary-hover);
   }
 
   &:active:not(:disabled) {
-    background-color: var(--ep-brand-primary-active);
-    border-color: var(--ep-brand-primary-active);
+    background-color: var(--to-brand-primary-active);
+    border-color: var(--to-brand-primary-active);
   }
 }
 
 // ── Variant: secondary ───────────────────────────────────────
 .variant-secondary {
-  background-color: var(--ep-bg-surface);
-  border-color: var(--ep-border-default);
-  color: var(--ep-text-primary);
+  background-color: var(--to-bg-surface);
+  border-color: var(--to-border-default);
+  color: var(--to-text-primary);
 
   &:hover:not(:disabled) {
-    background-color: var(--ep-bg-hover);
-    border-color: var(--ep-border-strong);
+    background-color: var(--to-bg-hover);
+    border-color: var(--to-border-strong);
   }
 
   &:active:not(:disabled) {
-    background-color: var(--ep-bg-active);
+    background-color: var(--to-bg-active);
   }
 }
 
@@ -98,14 +98,14 @@
 .variant-ghost {
   background-color: transparent;
   border-color: transparent;
-  color: var(--ep-text-primary);
+  color: var(--to-text-primary);
 
   &:hover:not(:disabled) {
-    background-color: var(--ep-bg-hover);
+    background-color: var(--to-bg-hover);
   }
 
   &:active:not(:disabled) {
-    background-color: var(--ep-bg-active);
+    background-color: var(--to-bg-active);
   }
 }
 
@@ -113,26 +113,26 @@
 .variant-link {
   background-color: transparent;
   border-color: transparent;
-  color: var(--ep-text-link);
+  color: var(--to-text-link);
   padding-left: 0;
   padding-right: 0;
   height: auto;
 
   &:hover:not(:disabled) {
-    color: var(--ep-text-link-hover);
+    color: var(--to-text-link-hover);
     text-decoration: underline;
   }
 }
 
 // ── Variant: danger ──────────────────────────────────────────
 .variant-danger {
-  background-color: var(--ep-status-error);
-  border-color: var(--ep-status-error);
-  color: var(--ep-text-inverse);
+  background-color: var(--to-status-error);
+  border-color: var(--to-status-error);
+  color: var(--to-text-inverse);
 
   &:hover:not(:disabled) {
-    background-color: var(--ep-color-red-700, #b91c1c);
-    border-color: var(--ep-color-red-700, #b91c1c);
+    background-color: var(--to-color-red-700, #b91c1c);
+    border-color: var(--to-color-red-700, #b91c1c);
   }
 }
 
@@ -140,10 +140,10 @@
 .variant-danger-ghost {
   background-color: transparent;
   border-color: transparent;
-  color: var(--ep-status-error);
+  color: var(--to-status-error);
 
   &:hover:not(:disabled) {
-    background-color: var(--ep-status-error-bg);
+    background-color: var(--to-status-error-bg);
   }
 }
 

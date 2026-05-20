@@ -69,7 +69,7 @@ EP UI 采用两层 Token 架构，将设计决策与实现解耦。
 通过 `_variables.scss` 中的 SCSS 变量引用 Token：
 
 ```scss
-@use '@english-platform/ui/src/styles/variables' as *;
+@use 'tomato-ui/src/styles/variables' as *;
 
 .my-component {
   color: $text-primary;

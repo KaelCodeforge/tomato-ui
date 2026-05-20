@@ -1,4 +1,4 @@
-# @english-platform/ui
+# tomato-ui
 
 English Platform 英语学习平台 UI 组件库。基于 React 19 + TypeScript 5 + Vite 6 构建，采用 Design Token 双层架构，支持亮色/暗色主题。
 
@@ -20,23 +20,23 @@ English Platform 英语学习平台 UI 组件库。基于 React 19 + TypeScript 
 
 ```bash
 # 在 pnpm workspace 中
-pnpm add @english-platform/ui
+pnpm add tomato-ui
 
 # 本地联调（推荐 yalc）
-yalc add @english-platform/ui
+yalc add tomato-ui
 ```
 
 ### 2. 引入样式
 
 ```ts
 // 在项目入口文件中引入 Design Token（必须）
-import '@english-platform/ui/dist/assets/tokens.css';
+import 'tomato-ui/dist/assets/tokens.css';
 ```
 
 ### 3. 使用组件
 
 ```tsx
-import { Button, Input, Card, ToastProvider, useToast } from '@english-platform/ui';
+import { Button, Input, Card, ToastProvider, useToast } from 'tomato-ui';
 
 // 根组件包裹 ToastProvider
 function App() {
