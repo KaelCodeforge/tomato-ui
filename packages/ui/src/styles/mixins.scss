@@ -1,0 +1,188 @@
+// ============================================================
+// EP UI — SCSS Mixins & Functions
+// 通过 vite css.preprocessorOptions.additionalData 全局注入
+// ============================================================
+
+@use 'sass:math';
+
+// ── Breakpoints ──────────────────────────────────────────────
+$breakpoints: (
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+  '2xl': 1536px,
+);
+
+@mixin respond-to($bp) {
+  $value: map-get($breakpoints, $bp);
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint: #{$bp}";
+  }
+}
+
+@mixin respond-below($bp) {
+  $value: map-get($breakpoints, $bp);
+  @if $value {
+    @media (max-width: calc(#{$value} - 1px)) {
+      @content;
+    }
+  }
+}
+
+// ── Typography ───────────────────────────────────────────────
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ── Layout ───────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin absolute-fill {
+  position: absolute;
+  inset: 0;
+}
+
+// ── Focus Ring ───────────────────────────────────────────────
+@mixin focus-ring($color: var(--ep-border-focus), $offset: 2px) {
+  outline: 2px solid $color;
+  outline-offset: $offset;
+}
+
+@mixin focus-visible-ring($color: var(--ep-border-focus), $offset: 2px) {
+  &:focus-visible {
+    @include focus-ring($color, $offset);
+  }
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+// ── Scrollbar ────────────────────────────────────────────────
+@mixin scrollbar-thin($thumb: var(--ep-border-strong), $track: transparent) {
+  scrollbar-width: thin;
+  scrollbar-color: $thumb $track;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: $track;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: $thumb;
+    border-radius: 3px;
+  }
+}
+
+// ── Visually Hidden (a11y) ───────────────────────────────────
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+// ── Elevation / Shadow ───────────────────────────────────────
+@mixin elevation($level: 'md') {
+  @if $level == 'sm' {
+    box-shadow: var(--ep-shadow-sm);
+  } @else if $level == 'md' {
+    box-shadow: var(--ep-shadow-md);
+  } @else if $level == 'lg' {
+    box-shadow: var(--ep-shadow-lg);
+  } @else if $level == 'xl' {
+    box-shadow: var(--ep-shadow-xl);
+  }
+}
+
+// ── Transition ───────────────────────────────────────────────
+@mixin transition($props: all, $speed: 'normal') {
+  $duration: var(--ep-transition-normal);
+  @if $speed == 'fast' {
+    $duration: var(--ep-transition-fast);
+  } @else if $speed == 'slow' {
+    $duration: var(--ep-transition-slow);
+  }
+  transition: $props $duration;
+}
+
+// ── Size Helpers ─────────────────────────────────────────────
+@mixin size($w, $h: $w) {
+  width: $w;
+  height: $h;
+}
+
+// ── Component Size Variants ──────────────────────────────────
+// 用于 Button / Input / Badge 等有 size prop 的组件
+$component-sizes: (
+  'xs': (
+    height: 1.5rem,
+    padding: 0 0.5rem,
+    font-size: var(--ep-font-size-xs),
+  ),
+  'sm': (
+    height: 2rem,
+    padding: 0 0.75rem,
+    font-size: var(--ep-font-size-sm),
+  ),
+  'md': (
+    height: 2.5rem,
+    padding: 0 1rem,
+    font-size: var(--ep-font-size-sm),
+  ),
+  'lg': (
+    height: 3rem,
+    padding: 0 1.25rem,
+    font-size: var(--ep-font-size-base),
+  ),
+  'xl': (
+    height: 3.5rem,
+    padding: 0 1.5rem,
+    font-size: var(--ep-font-size-lg),
+  ),
+);
+
+@mixin component-size($size: 'md') {
+  $map: map-get($component-sizes, $size);
+  @if $map {
+    height: map-get($map, height);
+    padding: map-get($map, padding);
+    font-size: map-get($map, font-size);
+  }
+}

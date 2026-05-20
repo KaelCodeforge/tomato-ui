@@ -1,0 +1,58 @@
+// EP UI — 全局基础样式（仅在 Storybook / playground 中引入，不随组件打包）
+// 业务项目可选择性引入，或使用自己的 reset
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ep-font-family-sans);
+  font-size: var(--ep-font-size-base);
+  line-height: var(--ep-line-height-normal);
+  color: var(--ep-text-primary);
+  background-color: var(--ep-bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--ep-text-link);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ep-text-link-hover);
+    text-decoration: underline;
+  }
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+code,
+pre {
+  font-family: var(--ep-font-family-mono);
+}

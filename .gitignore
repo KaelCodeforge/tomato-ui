@@ -1,0 +1,11 @@
+node_modules
+dist
+.DS_Store
+*.local
+coverage
+storybook-static
+docs/.vitepress/dist
+.yalc
+yalc.lock
+.env
+.env.local

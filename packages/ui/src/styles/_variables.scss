@@ -1,0 +1,89 @@
+// SCSS 变量 —— 桥接 CSS Variables，方便在 SCSS 中引用
+// 注意：这些变量在运行时仍然是 CSS Variables，SCSS 只是做了别名
+
+// Brand
+$brand-primary: var(--ep-brand-primary);
+$brand-primary-hover: var(--ep-brand-primary-hover);
+$brand-primary-active: var(--ep-brand-primary-active);
+$brand-primary-subtle: var(--ep-brand-primary-subtle);
+$brand-primary-border: var(--ep-brand-primary-border);
+
+// Text
+$text-primary: var(--ep-text-primary);
+$text-secondary: var(--ep-text-secondary);
+$text-tertiary: var(--ep-text-tertiary);
+$text-disabled: var(--ep-text-disabled);
+$text-inverse: var(--ep-text-inverse);
+$text-link: var(--ep-text-link);
+
+// Background
+$bg-page: var(--ep-bg-page);
+$bg-surface: var(--ep-bg-surface);
+$bg-elevated: var(--ep-bg-elevated);
+$bg-disabled: var(--ep-bg-disabled);
+$bg-hover: var(--ep-bg-hover);
+$bg-active: var(--ep-bg-active);
+
+// Border
+$border-default: var(--ep-border-default);
+$border-strong: var(--ep-border-strong);
+$border-focus: var(--ep-border-focus);
+$border-error: var(--ep-border-error);
+
+// Status
+$status-success: var(--ep-status-success);
+$status-success-bg: var(--ep-status-success-bg);
+$status-warning: var(--ep-status-warning);
+$status-warning-bg: var(--ep-status-warning-bg);
+$status-error: var(--ep-status-error);
+$status-error-bg: var(--ep-status-error-bg);
+$status-info: var(--ep-status-info);
+$status-info-bg: var(--ep-status-info-bg);
+
+// Typography
+$font-family-sans: var(--ep-font-family-sans);
+$font-family-mono: var(--ep-font-family-mono);
+
+$font-size-xs: var(--ep-font-size-xs);
+$font-size-sm: var(--ep-font-size-sm);
+$font-size-base: var(--ep-font-size-base);
+$font-size-lg: var(--ep-font-size-lg);
+$font-size-xl: var(--ep-font-size-xl);
+$font-size-2xl: var(--ep-font-size-2xl);
+$font-size-3xl: var(--ep-font-size-3xl);
+
+$font-weight-normal: var(--ep-font-weight-normal);
+$font-weight-medium: var(--ep-font-weight-medium);
+$font-weight-semibold: var(--ep-font-weight-semibold);
+$font-weight-bold: var(--ep-font-weight-bold);
+
+// Spacing
+$space-1: var(--ep-space-1);
+$space-2: var(--ep-space-2);
+$space-3: var(--ep-space-3);
+$space-4: var(--ep-space-4);
+$space-5: var(--ep-space-5);
+$space-6: var(--ep-space-6);
+$space-8: var(--ep-space-8);
+$space-10: var(--ep-space-10);
+$space-12: var(--ep-space-12);
+$space-16: var(--ep-space-16);
+
+// Border Radius
+$radius-sm: var(--ep-radius-sm);
+$radius-md: var(--ep-radius-md);
+$radius-lg: var(--ep-radius-lg);
+$radius-xl: var(--ep-radius-xl);
+$radius-2xl: var(--ep-radius-2xl);
+$radius-full: var(--ep-radius-full);
+
+// Shadow
+$shadow-sm: var(--ep-shadow-sm);
+$shadow-md: var(--ep-shadow-md);
+$shadow-lg: var(--ep-shadow-lg);
+$shadow-xl: var(--ep-shadow-xl);
+
+// Transition
+$transition-fast: var(--ep-transition-fast);
+$transition-normal: var(--ep-transition-normal);
+$transition-slow: var(--ep-transition-slow);

@@ -1,0 +1,6 @@
+dist
+node_modules
+docs/.vitepress/dist
+storybook-static
+pnpm-lock.yaml
+CHANGELOG.md

@@ -1,0 +1,206 @@
+// Button.module.scss
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ep-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--ep-radius-md);
+  font-weight: var(--ep-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+  transition:
+    background-color var(--ep-transition-fast),
+    border-color var(--ep-transition-fast),
+    color var(--ep-transition-fast),
+    box-shadow var(--ep-transition-fast),
+    opacity var(--ep-transition-fast);
+
+  &:focus-visible {
+    outline: 2px solid var(--ep-border-focus);
+    outline-offset: 2px;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+// ── Size Variants ────────────────────────────────────────────
+.size-xs {
+  height: 1.5rem;
+  padding: 0 var(--ep-space-2);
+  font-size: var(--ep-font-size-xs);
+  border-radius: var(--ep-radius-sm);
+}
+
+.size-sm {
+  height: 2rem;
+  padding: 0 var(--ep-space-3);
+  font-size: var(--ep-font-size-sm);
+}
+
+.size-md {
+  height: 2.5rem;
+  padding: 0 var(--ep-space-4);
+  font-size: var(--ep-font-size-sm);
+}
+
+.size-lg {
+  height: 3rem;
+  padding: 0 var(--ep-space-5);
+  font-size: var(--ep-font-size-base);
+}
+
+.size-xl {
+  height: 3.5rem;
+  padding: 0 var(--ep-space-6);
+  font-size: var(--ep-font-size-lg);
+}
+
+// ── Variant: primary ─────────────────────────────────────────
+.variant-primary {
+  background-color: var(--ep-brand-primary);
+  border-color: var(--ep-brand-primary);
+  color: var(--ep-text-inverse);
+
+  &:hover:not(:disabled) {
+    background-color: var(--ep-brand-primary-hover);
+    border-color: var(--ep-brand-primary-hover);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--ep-brand-primary-active);
+    border-color: var(--ep-brand-primary-active);
+  }
+}
+
+// ── Variant: secondary ───────────────────────────────────────
+.variant-secondary {
+  background-color: var(--ep-bg-surface);
+  border-color: var(--ep-border-default);
+  color: var(--ep-text-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--ep-bg-hover);
+    border-color: var(--ep-border-strong);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--ep-bg-active);
+  }
+}
+
+// ── Variant: ghost ───────────────────────────────────────────
+.variant-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--ep-text-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--ep-bg-hover);
+  }
+
+  &:active:not(:disabled) {
+    background-color: var(--ep-bg-active);
+  }
+}
+
+// ── Variant: link ────────────────────────────────────────────
+.variant-link {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--ep-text-link);
+  padding-left: 0;
+  padding-right: 0;
+  height: auto;
+
+  &:hover:not(:disabled) {
+    color: var(--ep-text-link-hover);
+    text-decoration: underline;
+  }
+}
+
+// ── Variant: danger ──────────────────────────────────────────
+.variant-danger {
+  background-color: var(--ep-status-error);
+  border-color: var(--ep-status-error);
+  color: var(--ep-text-inverse);
+
+  &:hover:not(:disabled) {
+    background-color: var(--ep-color-red-700, #b91c1c);
+    border-color: var(--ep-color-red-700, #b91c1c);
+  }
+}
+
+// ── Variant: danger-ghost ────────────────────────────────────
+.variant-danger-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--ep-status-error);
+
+  &:hover:not(:disabled) {
+    background-color: var(--ep-status-error-bg);
+  }
+}
+
+// ── Full Width ───────────────────────────────────────────────
+.full-width {
+  width: 100%;
+}
+
+// ── Loading ──────────────────────────────────────────────────
+.loading {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+.spinner {
+  display: inline-flex;
+  animation: ep-spin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes ep-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ── Disabled ─────────────────────────────────────────────────
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+// ── Icon Only ────────────────────────────────────────────────
+.icon-only {
+  &.size-xs {
+    width: 1.5rem;
+    padding: 0;
+  }
+  &.size-sm {
+    width: 2rem;
+    padding: 0;
+  }
+  &.size-md {
+    width: 2.5rem;
+    padding: 0;
+  }
+  &.size-lg {
+    width: 3rem;
+    padding: 0;
+  }
+  &.size-xl {
+    width: 3.5rem;
+    padding: 0;
+  }
+}
