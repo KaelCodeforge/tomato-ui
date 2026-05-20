@@ -1,0 +1,158 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ep-space-1);
+  width: 100%;
+}
+
+.label {
+  font-size: var(--ep-font-size-sm);
+  font-weight: var(--ep-font-weight-medium);
+  color: var(--ep-text-primary);
+  line-height: var(--ep-line-height-normal);
+
+  .required {
+    color: var(--ep-status-error);
+    margin-left: var(--ep-space-1);
+  }
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--ep-border-default);
+  border-radius: var(--ep-radius-md);
+  background-color: var(--ep-bg-surface);
+  color: var(--ep-text-primary);
+  font-family: var(--ep-font-family-sans);
+  transition:
+    border-color var(--ep-transition-fast),
+    box-shadow var(--ep-transition-fast),
+    background-color var(--ep-transition-fast);
+  outline: none;
+
+  &::placeholder {
+    color: var(--ep-text-tertiary);
+  }
+
+  &:hover:not(:disabled):not(.input-error) {
+    border-color: var(--ep-border-strong);
+  }
+
+  &:focus:not(:disabled) {
+    border-color: var(--ep-border-focus);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  }
+
+  &:disabled {
+    background-color: var(--ep-bg-disabled);
+    color: var(--ep-text-disabled);
+    cursor: not-allowed;
+  }
+
+  &:read-only {
+    background-color: var(--ep-bg-hover);
+    cursor: default;
+  }
+}
+
+.input-error {
+  border-color: var(--ep-border-error) !important;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+  }
+}
+
+// ── Size Variants ────────────────────────────────────────────
+.size-sm {
+  height: 2rem;
+  padding: 0 var(--ep-space-3);
+  font-size: var(--ep-font-size-sm);
+
+  &.has-prefix {
+    padding-left: calc(var(--ep-space-3) + 1.25rem + var(--ep-space-2));
+  }
+  &.has-suffix {
+    padding-right: calc(var(--ep-space-3) + 1.25rem + var(--ep-space-2));
+  }
+}
+
+.size-md {
+  height: 2.5rem;
+  padding: 0 var(--ep-space-4);
+  font-size: var(--ep-font-size-sm);
+
+  &.has-prefix {
+    padding-left: calc(var(--ep-space-4) + 1.25rem + var(--ep-space-2));
+  }
+  &.has-suffix {
+    padding-right: calc(var(--ep-space-4) + 1.25rem + var(--ep-space-2));
+  }
+}
+
+.size-lg {
+  height: 3rem;
+  padding: 0 var(--ep-space-5);
+  font-size: var(--ep-font-size-base);
+
+  &.has-prefix {
+    padding-left: calc(var(--ep-space-5) + 1.5rem + var(--ep-space-2));
+  }
+  &.has-suffix {
+    padding-right: calc(var(--ep-space-5) + 1.5rem + var(--ep-space-2));
+  }
+}
+
+// ── Prefix / Suffix ──────────────────────────────────────────
+.prefix,
+.suffix {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  color: var(--ep-text-tertiary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.prefix {
+  left: var(--ep-space-3);
+}
+.suffix {
+  right: var(--ep-space-3);
+}
+
+.suffix-clickable {
+  pointer-events: auto;
+  cursor: pointer;
+  color: var(--ep-text-secondary);
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+
+  &:hover {
+    color: var(--ep-text-primary);
+  }
+}
+
+// ── Helper / Error text ──────────────────────────────────────
+.helper {
+  font-size: var(--ep-font-size-xs);
+  color: var(--ep-text-secondary);
+  line-height: var(--ep-line-height-normal);
+}
+
+.error-msg {
+  font-size: var(--ep-font-size-xs);
+  color: var(--ep-status-error);
+  line-height: var(--ep-line-height-normal);
+}

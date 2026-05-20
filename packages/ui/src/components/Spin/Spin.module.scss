@@ -1,0 +1,75 @@
+.spin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--ep-space-2);
+}
+
+// ── Spinner SVG ──────────────────────────────────────────────
+.spinner {
+  animation: ep-rotate 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes ep-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ── Sizes ────────────────────────────────────────────────────
+.size-sm .spinner {
+  width: 1rem;
+  height: 1rem;
+}
+.size-md .spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.size-lg .spinner {
+  width: 2rem;
+  height: 2rem;
+}
+.size-xl .spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+// ── Tip ─────────────────────────────────────────────────────
+.tip {
+  font-size: var(--ep-font-size-sm);
+  color: var(--ep-text-secondary);
+  line-height: var(--ep-line-height-normal);
+}
+
+// ── Container (wrap children) ────────────────────────────────
+.container {
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--ep-space-2);
+  background-color: rgba(255, 255, 255, 0.75);
+  border-radius: inherit;
+  z-index: 10;
+}
+
+[data-theme='dark'] .overlay {
+  background-color: rgba(17, 24, 39, 0.75);
+}
+
+.blurred {
+  filter: blur(1px);
+  pointer-events: none;
+  user-select: none;
+}

@@ -1,0 +1,122 @@
+.card {
+  background-color: var(--ep-bg-surface);
+  border-radius: var(--ep-radius-lg);
+  overflow: hidden;
+  transition:
+    box-shadow var(--ep-transition-normal),
+    transform var(--ep-transition-normal);
+}
+
+// ── Variants ─────────────────────────────────────────────────
+.variant-outlined {
+  border: 1px solid var(--ep-border-default);
+}
+
+.variant-elevated {
+  box-shadow: var(--ep-shadow-md);
+}
+
+.variant-filled {
+  background-color: var(--ep-bg-hover);
+}
+
+// ── Hoverable ────────────────────────────────────────────────
+.hoverable {
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: var(--ep-shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: var(--ep-shadow-md);
+  }
+}
+
+// ── Sections ─────────────────────────────────────────────────
+.cover {
+  width: 100%;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ep-space-3);
+  padding: var(--ep-space-5) var(--ep-space-5) 0;
+}
+
+.header-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--ep-font-size-lg);
+  font-weight: var(--ep-font-weight-semibold);
+  color: var(--ep-text-primary);
+  line-height: var(--ep-line-height-tight);
+  margin: 0;
+}
+
+.subtitle {
+  font-size: var(--ep-font-size-sm);
+  color: var(--ep-text-secondary);
+  margin: var(--ep-space-1) 0 0;
+  line-height: var(--ep-line-height-normal);
+}
+
+.extra {
+  flex-shrink: 0;
+}
+
+.body {
+  padding: var(--ep-space-4) var(--ep-space-5);
+  color: var(--ep-text-secondary);
+  font-size: var(--ep-font-size-sm);
+  line-height: var(--ep-line-height-loose);
+}
+
+.footer {
+  padding: 0 var(--ep-space-5) var(--ep-space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--ep-space-3);
+}
+
+// ── Padding Variants ─────────────────────────────────────────
+.padding-none .header,
+.padding-none .body,
+.padding-none .footer {
+  padding: 0;
+}
+
+.padding-sm .header {
+  padding: var(--ep-space-3) var(--ep-space-3) 0;
+}
+.padding-sm .body {
+  padding: var(--ep-space-3);
+}
+.padding-sm .footer {
+  padding: 0 var(--ep-space-3) var(--ep-space-3);
+}
+
+.padding-lg .header {
+  padding: var(--ep-space-6) var(--ep-space-6) 0;
+}
+.padding-lg .body {
+  padding: var(--ep-space-5) var(--ep-space-6);
+}
+.padding-lg .footer {
+  padding: 0 var(--ep-space-6) var(--ep-space-6);
+}

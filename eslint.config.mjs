@@ -41,6 +41,8 @@ export default [
         HTMLSpanElement: 'readonly',
         HTMLAnchorElement: 'readonly',
         HTMLFormElement: 'readonly',
+        SVGElement: 'readonly',
+        SVGSVGElement: 'readonly',
         Element: 'readonly',
         Event: 'readonly',
         MouseEvent: 'readonly',
@@ -50,6 +52,9 @@ export default [
         MutationObserver: 'readonly',
         ResizeObserver: 'readonly',
         IntersectionObserver: 'readonly',
+        alert: 'readonly',
+        confirm: 'readonly',
+        prompt: 'readonly',
         // Node.js globals (for config files)
         process: 'readonly',
         Buffer: 'readonly',
@@ -68,7 +73,18 @@ export default [
     rules: {
       // TypeScript
       '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          ignoreRestSiblings: true,
+          args: 'after-used',
+          caughtErrors: 'none',
+        },
+      ],
+      // 关闭基础规则，使用 TS 版本
+      'no-unused-vars': 'off',
       '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
 
       // React
